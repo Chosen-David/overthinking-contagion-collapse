@@ -1,0 +1,97 @@
+{
+  "math_train_pool_size": 14659,
+  "inst_train_pool_size": 15011,
+  "ngram_n": 13,
+  "note": "Computed on prompt bodies after stripping the shared instruction wrapper; Asymptote [asy]...[/asy] diagram macros separated from problem text.",
+  "benchmarks": {
+    "gsm8k_1319": {
+      "n_total": 1319,
+      "exact_match_hits": 0,
+      "raw_13gram_hits": 3,
+      "raw_13gram_pct": 0.23,
+      "asy_only_hits": 0,
+      "text_body_hits": 3,
+      "text_body_pct": 0.23,
+      "n_clean_raw": 1316,
+      "n_clean_text": 1316,
+      "subset_acc_2048": {
+        "Base_0p6B": {"full_pct": 66.79, "decontam_raw_pct": 66.72, "decontam_text_pct": 66.72},
+        "ExactRKL_1h_0p6B": {"full_pct": 47.69, "decontam_raw_pct": 47.64, "decontam_text_pct": 47.64},
+        "BudgetGRPO_0p6B_3sd": {"full_pct": 72.33, "decontam_raw_pct": 72.26, "decontam_text_pct": 72.26},
+        "SelfSup_0p6B_3sd": {"full_pct": 71.17, "decontam_raw_pct": 71.10, "decontam_text_pct": 71.10},
+        "Base_1p7B": {"full_pct": 64.67, "decontam_raw_pct": 64.59, "decontam_text_pct": 64.59},
+        "BudgetGRPO_1p7B_3sd": {"full_pct": 82.44, "decontam_raw_pct": 82.40, "decontam_text_pct": 82.40}
+      }
+    },
+    "math500": {
+      "n_total": 500,
+      "exact_match_hits": 0,
+      "raw_13gram_hits": 53,
+      "raw_13gram_pct": 10.60,
+      "asy_only_hits": 8,
+      "text_body_hits": 45,
+      "text_body_pct": 9.00,
+      "n_clean_raw": 447,
+      "n_clean_text": 455,
+      "subset_acc_2048": {
+        "Base_0p6B": {"full_pct": 33.40, "decontam_raw_pct": 34.23, "decontam_text_pct": 33.63},
+        "ExactRKL_1h_0p6B": {"full_pct": 13.00, "decontam_raw_pct": 13.87, "decontam_text_pct": 13.63},
+        "BudgetGRPO_0p6B_3sd": {"full_pct": 49.20, "decontam_raw_pct": 49.37, "decontam_text_pct": 48.72},
+        "SelfSup_0p6B_3sd": {"full_pct": 49.00, "decontam_raw_pct": 49.07, "decontam_text_pct": 48.57},
+        "Base_1p7B": {"full_pct": 18.20, "decontam_raw_pct": 17.90, "decontam_text_pct": 17.58},
+        "BudgetGRPO_1p7B_3sd": {"full_pct": 42.13, "decontam_raw_pct": 42.95, "decontam_text_pct": 42.27}
+      }
+    },
+    "minerva_272": {
+      "n_total": 272,
+      "exact_match_hits": 0,
+      "raw_13gram_hits": 0,
+      "raw_13gram_pct": 0.00,
+      "asy_only_hits": 0,
+      "text_body_hits": 0,
+      "text_body_pct": 0.00,
+      "n_clean_raw": 272,
+      "n_clean_text": 272,
+      "subset_acc_2048": {
+        "Base_0p6B": {"full_pct": 8.46, "decontam_raw_pct": 8.46, "decontam_text_pct": 8.46},
+        "ExactRKL_1h_0p6B": {"full_pct": 2.57, "decontam_raw_pct": 2.57, "decontam_text_pct": 2.57},
+        "BudgetGRPO_0p6B_3sd": {"full_pct": 13.73, "decontam_raw_pct": 13.73, "decontam_text_pct": 13.73},
+        "SelfSup_0p6B_3sd": {"full_pct": 14.09, "decontam_raw_pct": 14.09, "decontam_text_pct": 14.09},
+        "Base_1p7B": {"full_pct": 5.15, "decontam_raw_pct": 5.15, "decontam_text_pct": 5.15},
+        "BudgetGRPO_1p7B_3sd": {"full_pct": 16.05, "decontam_raw_pct": 16.05, "decontam_text_pct": 16.05}
+      }
+    },
+    "amc23_40": {
+      "n_total": 40,
+      "exact_match_hits": 0,
+      "raw_13gram_hits": 11,
+      "raw_13gram_pct": 27.50,
+      "asy_only_hits": 0,
+      "text_body_hits": 11,
+      "text_body_pct": 27.50,
+      "text_overlap_cause": "Standard AMC answer-format boilerplate (e.g., 'written in the form \\frac{m}{n} where m and n are relatively prime positive integers')",
+      "n_clean_raw": 29,
+      "n_clean_text": 29,
+      "subset_acc_2048": {
+        "Base_0p6B": {"full_pct": 12.50, "decontam_raw_pct": 13.79, "decontam_text_pct": 13.79},
+        "ExactRKL_1h_0p6B": {"full_pct": 2.50, "decontam_raw_pct": 3.45, "decontam_text_pct": 3.45},
+        "BudgetGRPO_0p6B_3sd": {"full_pct": 29.17, "decontam_raw_pct": 22.99, "decontam_text_pct": 22.99},
+        "SelfSup_0p6B_3sd": {"full_pct": 22.50, "decontam_raw_pct": 19.54, "decontam_text_pct": 19.54},
+        "Base_1p7B": {"full_pct": 2.50, "decontam_raw_pct": 3.45, "decontam_text_pct": 3.45},
+        "BudgetGRPO_1p7B_3sd": {"full_pct": 18.33, "decontam_raw_pct": 16.09, "decontam_text_pct": 16.09}
+      }
+    },
+    "ifeval_541": {
+      "n_total": 541,
+      "exact_match_hits": 0,
+      "raw_13gram_hits": 0,
+      "raw_13gram_pct": 0.00
+    },
+    "ifbench_300": {
+      "n_total": 300,
+      "exact_match_hits": 0,
+      "raw_13gram_hits": 0,
+      "raw_13gram_pct": 0.00
+    }
+  }
+}

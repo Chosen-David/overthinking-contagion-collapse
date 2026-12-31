@@ -1,0 +1,14 @@
+torch>=2.4.0
+transformers>=4.51.0
+accelerate>=0.34.0
+numpy>=1.26.0
+scipy>=1.11.0
+sympy>=1.13.0
+nltk>=3.8.1
+tqdm>=4.66.0
+regex>=2023.12.25
+# Optional OOD instruction-following evaluators (install for IFEval-541 & IFBench-300):
+# instruction_following_eval (Google Research IFEval)
+# ifbench (AllenAI IFBench)
+langdetect>=1.0.9
+immutabledict>=4.2.0

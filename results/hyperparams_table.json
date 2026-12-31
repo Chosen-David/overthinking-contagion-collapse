@@ -1,0 +1,25 @@
+{
+  "optimizer": "AdamW (beta1=0.9, beta2=0.95, weight_decay=0.01, grad_clip=1.0, bf16)",
+  "lr_schedule": "Cosine decay vs. elapsed wall-clock fraction t/T_budget",
+  "rollout_decoding": {"temperature": 0.8, "top_p": 0.95, "default_roll_max": 1536, "extended_roll_max_probe": 2560},
+  "batch_and_group_sizes": {
+    "0.6B": {"batch_prompts": 8, "group_size_K": 6, "base_lr_rl": 8e-6, "base_lr_selfsup": 7e-6, "base_lr_opd_legacy": 5e-6, "base_lr_opd_matched": 8e-6, "base_lr_opd_2h_resume": 6e-6, "min_lr": 1.5e-6},
+    "1.7B": {"batch_prompts": 6, "group_size_K": 4, "base_lr_rl": 6e-6, "base_lr_selfsup": 5e-6, "base_lr_opd_matched": 6e-6, "min_lr": 1.0e-6},
+    "4B": {"batch_prompts": 4, "group_size_K": 4, "base_lr_rl": 4e-6, "base_lr_strong_concise_resume": 5e-6, "min_lr": 8e-7, "grad_checkpointing": true},
+    "Qwen2.5-1.5B": {"batch_prompts": 6, "group_size_K": 4, "base_lr": 6e-6, "budget_h": 0.5}
+  },
+  "methods": {
+    "Budget-GRPO": {"alpha": 0.55, "gamma": 0.40, "min_floor": 128, "beta_kl": 0.03, "dead_group_adv": -0.45, "adv_clip": [-2.0, 2.0]},
+    "StrongConcise-4B_Teacher": {"alpha": 0.90, "gamma": 0.65, "min_floor": 64, "beta_kl": 0.02, "cumulative_budget_h": 2.0},
+    "SelfSup-Budget-GRPO": {"alpha": 0.55, "gamma": 0.40, "min_floor": 128, "beta_kl": 0.03, "pseudo_label": "in-group closed majority vote"},
+    "SelfSup-NoLen-TTRL": {"alpha": 0.0, "gamma": 0.0, "beta_kl": 0.03, "pseudo_label": "in-group closed majority vote"},
+    "Vanilla-GRPO": {"alpha": 0.0, "gamma": 0.0, "beta_kl": 0.03, "dead_group_adv": 0.0},
+    "Arora_and_Zanette": {"lambda_len": 0.40, "beta_kl": 0.03, "formula": "1 - 0.4 * sigmoid((L - mu_c)/sd_c) on correct traces"},
+    "ThinkPrune": {"cap_tokens": 1024, "beta_kl": 0.03, "formula": "+1 if correct and L <= 1024 else 0"},
+    "Dr_GRPO": {"length_norm": "constant 1/1536", "std_norm": false, "beta_kl": 0.03},
+    "OPD_ExactRKL_KL": {"beta_kl": 0.03, "loss": "exact vocab Reverse KL + k3 ref KL"},
+    "OPD_StopShield_ProbSpace": {"beta_kl": 0.03, "shield_space": "prob_simplex (exact p_tilde_T >= p_S on </think>, EOS)"},
+    "OPD_PureNoThink4B": {"beta_kl": 0.03, "loss": "answer-zone Exact-RKL from enable_thinking=False 4B teacher; zero RL penalty"},
+    "OPD_Relay_BatchedKL": {"beta_kl": 0.03, "relay_window": 384, "loss": "batched trajectory-relayed Exact-RKL + k3 ref KL"}
+  }
+}

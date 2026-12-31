@@ -1,0 +1,32 @@
+[
+  {
+    "run_id": "W9_OPD_ClosedFiltered_0p5h_0p6B_s42",
+    "reason": "method_routing_fallthrough_aborted",
+    "train_acc_h": 0.5049,
+    "eval_acc_h": 2.4377
+  },
+  {
+    "run_id": "W9_OPD_ForwardKL_GKD_1h_0p6B_s42",
+    "reason": "method_routing_fallthrough_aborted",
+    "train_acc_h": 1.0022,
+    "eval_acc_h": 2.8695
+  },
+  {
+    "run_id": "W9_OPD_JSD_GKD_1h_0p6B_s42",
+    "reason": "method_routing_fallthrough_aborted",
+    "train_acc_h": 1.0021,
+    "eval_acc_h": 2.7439
+  },
+  {
+    "run_id": "W9_OPD_StopShield_ExcessSimplex_1h_0p6B_s42",
+    "reason": "method_routing_fallthrough_aborted",
+    "train_acc_h": 1.0103,
+    "eval_acc_h": 2.7689
+  },
+  {
+    "run_id": "W9_Legacy_Diag_ReflectionShift_Slice100_Bug",
+    "reason": "legacy_slice100_bug_superseded_by_full200_v11",
+    "train_acc_h": 0.0,
+    "eval_acc_h": 0.2852
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "python_version": "3.12.3",
+  "torch_version": "2.8.0",
+  "transformers_version": "4.52.4",
+  "sympy_version": "1.14.0",
+  "numpy_version": "1.26.4",
+  "precision": "bfloat16",
+  "attention_backend": "torch_sdpa",
+  "accelerator_profile": "single high-memory data-center accelerator (>80 GB device memory)",
+  "seeds": {
+    "development": [42],
+    "confirmation_preregistered": [777, 1024, 3407],
+    "eval_sampling": 2027
+  },
+  "eval_decoding_protocols": {
+    "greedy": {"do_sample": false, "budgets": [1024, 2048, 4096]},
+    "official_qwen3_sample": {"do_sample": true, "temperature": 0.6, "top_p": 0.95, "top_k": 20, "n_samples_math": 4, "n_samples_ood": 1},
+    "forced_close": {"do_sample": false, "answer_reserve_tokens": 128, "budgets": [1024, 2048]}
+  }
+}
